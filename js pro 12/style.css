@@ -1,0 +1,135 @@
+/* ===== RESET ===== */
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+    font-family: "Poppins", sans-serif;
+    background: radial-gradient(circle at top, #0d0d1a, #000);
+    color: #f5f5f5;
+    overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: rgba(10,10,20,0.9);
+    border-bottom: 2px solid #1976d2; /* синя лінія */
+    margin-bottom: 40px;
+    box-shadow: 0 0 25px rgba(25,118,210,0.4);
+    backdrop-filter: blur(6px);
+}
+header img {
+    width: 75px; height: 75px; object-fit: contain;
+    filter: drop-shadow(0 0 15px #e53935); /* червоне світіння */
+}
+header h1 {
+    font-size: 36px; font-weight: 900;
+    background: linear-gradient(90deg,#1976d2,#e53935,#ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(229,57,53,0.8);
+}
+header p {color:#aaa; font-size:15px;}
+
+/* ===== CARD ANIMATION ===== */
+.card {
+    background: #141422;
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    position: relative;
+    overflow: hidden;
+    transform: translateY(50px);
+    opacity: 0;
+    animation: fadeUp 0.8s forwards;
+}
+.card:nth-child(1){animation-delay:0.2s;}
+.card:nth-child(2){animation-delay:0.4s;}
+.card:nth-child(3){animation-delay:0.6s;}
+.card:nth-child(4){animation-delay:0.8s;}
+
+@keyframes fadeUp {to{transform:translateY(0); opacity:1;}}
+
+.card img {
+    width: 100%; border-radius: 14px; margin-bottom: 15px;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+.card:hover img {transform: scale(1.05); filter: brightness(1.2);}
+.item-title {font-size: 20px; font-weight: 600; margin-bottom: 10px; color:#fff;}
+.text-count {font-size: 14px; color: #ccc;}
+
+/* ===== COUNT CONTROLS ===== */
+.count-wrap {display:flex; justify-content:center; gap:15px; margin:12px 0;}
+.item-control {
+    background: #222; color:#1976d2;
+    font-weight:900; font-size:20px;
+    padding: 6px 16px; border-radius:8px;
+    cursor:pointer; transition: all 0.3s ease;
+    box-shadow: 0 0 12px rgba(25,118,210,0.5);
+}
+.item-control:hover {
+    background:#e53935; color:#fff;
+    transform: scale(1.15);
+    box-shadow: 0 0 20px rgba(229,57,53,0.7);
+}
+.item-count {font-size:18px; font-weight:bold; color:#fff;}
+
+/* ===== PRICE ===== */
+.price {display:flex; justify-content:space-between; margin:15px 0;}
+.price-weight {color:#aaa; font-size:14px;}
+.price-cost {
+    font-size:20px; font-weight:bold;
+    background: linear-gradient(90deg,#1976d2,#e53935);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 12px rgba(255,255,255,0.5);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    border-radius:12px; font-weight:700; padding:12px 18px;
+    transition: all 0.5s ease; transform: scale(1);
+}
+.btn-primary {
+    background: linear-gradient(270deg,#e53935,#8e24aa,#ffffff);
+    background-size: 300% 300%;
+    animation: gradientShift 6s ease infinite, pulse 3s infinite;
+    border:none; color:#fff;
+    box-shadow: 0 0 20px rgba(142,36,170,0.6);
+}
+@keyframes gradientShift {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+@keyframes pulse {
+    0%{box-shadow: 0 0 10px rgba(142,36,170,0.4);}
+    50%{box-shadow: 0 0 25px rgba(229,57,53,0.8);}
+    100%{box-shadow: 0 0 10px rgba(142,36,170,0.4);}
+}
+.btn-primary:hover {transform: scale(1.1);}
+.btn-primary:active {transform: scale(0.95);}
+
+/* ===== CART ===== */
+.cart-title {
+    font-size:22px; font-weight:bold;
+    color:#fff; text-shadow:0 0 15px rgba(25,118,210,0.8);
+}
+.cart-empty {color:#aaa;}
+.order-input {
+    width:100%; padding:12px; border-radius:10px;
+    border:1px solid #333; background:#111; color:#fff;
+    transition: all 0.4s ease;
+}
+.order-input:focus {
+    border-color:#e53935;
+    box-shadow: 0 0 20px rgba(229,57,53,0.6);
+}
+
+/* ===== MEDIA ===== */
+@media(max-width:768px){header{flex-direction:column;text-align:center;}}
+
+
